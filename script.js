@@ -85,6 +85,19 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
   nums.forEach((el) => io.observe(el));
 })();
 
+/* ---------- FAQ: één vraag tegelijk open ---------- */
+(() => {
+  const items = document.querySelectorAll(".faq__item");
+  items.forEach((item) =>
+    item.addEventListener("toggle", () => {
+      if (!item.open) return;
+      items.forEach((other) => {
+        if (other !== item) other.open = false;
+      });
+    })
+  );
+})();
+
 /* ---------- Contactformulier (demo) ---------- */
 (() => {
   const form = document.getElementById("contactForm");
